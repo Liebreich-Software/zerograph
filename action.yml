@@ -1,5 +1,5 @@
 name: "ZeroGraph Signed-Commit & Secret Audit"
-description: "100% offline Git %G? cryptographic commit-signing, author-domain allowlist, and masked secret-marker CI gate emitting SARIF 2.1.0, Markdown, JSON, or HTML."
+description: "Zero-egress Git %G? signed-commit, author-domain allowlist & masked secret-marker CI gate (SARIF 2.1.0)."
 author: "Liebreich Software"
 branding:
   icon: "git-branch"

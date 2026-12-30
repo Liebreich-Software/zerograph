@@ -66,6 +66,8 @@ function git(repo, args, extraEnv) {
 function makeTempRepo(prefix) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
   git(dir, ["init", "-b", "main"]);
+  git(dir, ["config", "user.name", "Alice Tester"]);
+  git(dir, ["config", "user.email", "alice@corp.eu"]);
   fs.writeFileSync(path.join(dir, "app.js"), "line1\nline2\nline3\n", "utf8");
   git(dir, ["add", "app.js"]);
   git(dir, ["commit", "-m", "initial commit"]);

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  zerograph-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check & full unit/security test suite
+        working-directory: vscode
+        run: |
+          npm run check
+          node --test --test-reporter=spec ../tests/zerograph.test.js
+      - name: Smoke-test CLI audit on self repo
+        run: |
+          node cli/zerograph-audit.js --repo . --format sarif --out /tmp/zerograph-self.sarif.json --fail-on none
+          test -s /tmp/zerograph-self.sarif.json

@@ -1,0 +1,19 @@
+ZeroGraph — Software License Notice
+Copyright (c) 2026 Liebreich Software. All rights reserved.
+
+FREE FOREVER CORE:
+The core ZeroGraph extension (DAG Commit Graph on public and private repositories,
+inline blame, file history, commit diff, branches/tags/stashes, and safe non-forced
+Git operations) is licensed free of charge for individual and commercial use with
+zero account login and zero telemetry.
+
+OPTIONAL PAID OFFLINE TIERS (Ed25519 EdDSA JWT, one-time purchase):
+- Dev Pro (€19 one-time): Branch compare matrix, reflog explorer, rebase preview.
+- Team (€49 one-time, up to 15 seats): Cryptographic %G? signature audit, author-domain
+  allowlist, secret-marker history scanner, and Markdown/HTML/JSON evidence export.
+- Org Unlimited (€149 one-time): Unlimited seats, managed policy JSON, SARIF 2.1.0
+  CI-gate export, and CLI/GitHub Action enterprise compliance pack.
+
+Restrictions: You may not bypass license verification, redistribute modified paid
+builds, or remove copyright notices. Provided "AS IS" without warranty of any kind.
+Support: support@liebreichsoftware.com

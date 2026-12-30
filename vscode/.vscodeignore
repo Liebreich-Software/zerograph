@@ -1,0 +1,9 @@
+tests/**
+*.vsix
+*.log
+node_modules/**
+.git/**
+.vscode/**
+SHA256SUMS.txt
+scripts/**
+marketplace/screenshot-*.png

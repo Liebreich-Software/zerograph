@@ -1,0 +1,11 @@
+{
+  "requireSignedCommits": true,
+  "allowedAuthorDomains": [
+    "example-corp.com",
+    "subsidiary.eu"
+  ],
+  "blockOnSecretMarkers": true,
+  "disableDestructiveOps": false,
+  "maxCommitScan": 500,
+  "customSecretPatterns": []
+}

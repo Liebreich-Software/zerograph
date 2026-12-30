@@ -1,0 +1,127 @@
+{
+  "name": "liebreich-zerograph",
+  "displayName": "ZeroGraph — Offline Git Graph, Blame & Signed-Commit Audit",
+  "description": "Zero-account, zero-telemetry Git commit graph (public AND private repos FREE forever), inline blame, file history, stashes, and %G? signed-commit compliance audit with SARIF 2.1.0.",
+  "version": "1.0.0",
+  "publisher": "liebreich-software",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "pricing": "Free",
+  "icon": "marketplace/icon-256x256.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "homepage": "https://liebreichsoftware.com/",
+  "bugs": {
+    "url": "https://liebreichsoftware.com/",
+    "email": "support@liebreichsoftware.com"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18.0.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization",
+    "Security",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "git-graph",
+    "commit-graph",
+    "blame",
+    "history",
+    "offline",
+    "zero-telemetry",
+    "gpg",
+    "sarif",
+    "nis2",
+    "soc2"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/.git",
+    "onCommand:liebreichZeroGraph.openGraph",
+    "onCommand:liebreichZeroGraph.runAudit",
+    "onCommand:liebreichZeroGraph.showFileHistory",
+    "onCommand:liebreichZeroGraph.compareBranches",
+    "onCommand:liebreichZeroGraph.activateLicense"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "liebreichZeroGraph.openGraph",
+        "title": "Open Commit Graph (Free Private Repos)",
+        "category": "ZeroGraph"
+      },
+      {
+        "command": "liebreichZeroGraph.showFileHistory",
+        "title": "Show Active File History",
+        "category": "ZeroGraph"
+      },
+      {
+        "command": "liebreichZeroGraph.compareBranches",
+        "title": "Compare Branches [Pro]",
+        "category": "ZeroGraph"
+      },
+      {
+        "command": "liebreichZeroGraph.runAudit",
+        "title": "Run Signed-Commit (%G?) & Secret Audit [Team]",
+        "category": "ZeroGraph"
+      },
+      {
+        "command": "liebreichZeroGraph.activateLicense",
+        "title": "Activate Offline EdDSA License Key",
+        "category": "ZeroGraph"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "liebreichZeroGraph.openGraph",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "liebreichZeroGraph.showFileHistory",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ZeroGraph",
+      "properties": {
+        "zerograph.inlineBlameEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show trailing inline git blame on the active cursor line (100% offline)."
+        },
+        "zerograph.maxCommits": {
+          "type": "number",
+          "default": 500,
+          "minimum": 10,
+          "maximum": 5000,
+          "description": "Maximum commits to render in the DAG commit graph."
+        },
+        "zerograph.requireSignedCommits": {
+          "type": "boolean",
+          "default": false,
+          "description": "Flag unsigned commits (%G?=N) during Team/Org signed-commit audits."
+        },
+        "zerograph.managedPolicyPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to an enterprise managed policy JSON file (Org Unlimited tier)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec ../tests/*.test.js",
+    "check": "node --check src/extension.js && node --check src/webview/panelHtml.js && node --check src/core/safeJson.js && node --check src/core/license.js && node --check src/core/gitSafe.js && node --check src/core/policy.js && node --check src/core/gitEngine.js && node --check src/core/auditEngine.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

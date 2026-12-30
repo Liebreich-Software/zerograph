@@ -1,0 +1,78 @@
+name: "ZeroGraph Signed-Commit & Secret Audit"
+description: "100% offline Git %G? cryptographic commit-signing, author-domain allowlist, and masked secret-marker CI gate emitting SARIF 2.1.0, Markdown, JSON, or HTML."
+author: "Liebreich Software"
+branding:
+  icon: "git-branch"
+  color: "green"
+
+inputs:
+  repo:
+    description: "Repository directory to audit"
+    required: false
+    default: "."
+  range:
+    description: "Optional Git commit range (e.g. origin/main..HEAD)"
+    required: false
+    default: ""
+  max-commits:
+    description: "Maximum commits to inspect (1..5000)"
+    required: false
+    default: "500"
+  require-signed:
+    description: "Flag unsigned or untrusted commits (%G? != G)"
+    required: false
+    default: "false"
+  allow-domain:
+    description: "Optional comma-separated allowlisted author email domains"
+    required: false
+    default: ""
+  format:
+    description: "Output format: sarif | json | md | html"
+    required: false
+    default: "sarif"
+  out:
+    description: "Output file path"
+    required: false
+    default: "zerograph-audit.sarif.json"
+  fail-on:
+    description: "Fail build on: error | warning | none"
+    required: false
+    default: "error"
+
+outputs:
+  report-path:
+    description: "Path to generated ZeroGraph audit report"
+    value: ${{ steps.audit.outputs.report-path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run ZeroGraph Offline Audit
+      id: audit
+      shell: bash
+      env:
+        ZG_REPO: ${{ inputs.repo }}
+        ZG_RANGE: ${{ inputs.range }}
+        ZG_MAX: ${{ inputs.max-commits }}
+        ZG_REQ_SIGNED: ${{ inputs.require-signed }}
+        ZG_ALLOW_DOM: ${{ inputs.allow-domain }}
+        ZG_FORMAT: ${{ inputs.format }}
+        ZG_OUT: ${{ inputs.out }}
+        ZG_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        ARGS=(--repo "$ZG_REPO" --max "$ZG_MAX" --format "$ZG_FORMAT" --out "$ZG_OUT" --fail-on "$ZG_FAIL_ON")
+        if [ -n "$ZG_RANGE" ]; then ARGS+=(--range "$ZG_RANGE"); fi
+        if [ "$ZG_REQ_SIGNED" = "true" ]; then ARGS+=(--require-signed); fi
+        if [ -n "$ZG_ALLOW_DOM" ]; then
+          IFS=',' read -ra DOMS <<< "$ZG_ALLOW_DOM"
+          for d in "${DOMS[@]}"; do
+            trimmed="${d#"${d%%[![:space:]]*}"}"
+            trimmed="${trimmed%"${trimmed##*[![:space:]]}"}"
+            if [ -n "$trimmed" ]; then ARGS+=(--allow-domain "$trimmed"); fi
+          done
+        fi
+        rc=0
+        node "${{ github.action_path }}/cli/zerograph-audit.js" "${ARGS[@]}" || rc=$?
+        echo "report-path=$ZG_OUT" >> "$GITHUB_OUTPUT"
+        exit "$rc"

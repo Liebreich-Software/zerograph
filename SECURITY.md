@@ -22,3 +22,13 @@ Please report suspected security issues privately to `support@liebreichsoftware.
 - **Strict Nonce CSP & Escaping:** Per-render cryptographic nonce CSP (`default-src 'none'`), 100% HTML/attribute escaping, zero inline event handlers, zero inline `style=` attributes.
 - **Masked Secret Scanner:** All secret-marker detections mask matched values (`AKIA****ABCD`) before emitting Markdown/JSON/HTML/SARIF output.
 - **Offline Ed25519 Licensing:** Verified locally via Node `crypto.verify` against pinned public key `lb-ed25519-50b16adf70182856` (`iss: liebreich-software:zerograph`, `aud: vscode-zerograph`). No private keys are ever bundled.
+
+## Enterprise Trust & Verification Artifacts (2027)
+
+- **Security Contact & SLA:** `support@liebreichsoftware.com` (`<= 24h` acknowledgment / `<= 72h` triage SLA)
+- **Art. 28 GDPR AVV & Zero-Egress Security Pack (PDF):** https://liebreichsoftware.com/assets/docs/liebreich-zero-egress-security-avv-2027.pdf
+- **Enterprise CAIQ-Lite v4.0.3 Questionnaire (PDF):** https://liebreichsoftware.com/assets/docs/liebreich-enterprise-caiq-lite-2027.pdf
+- **CycloneDX 1.5 Portfolio SBOM Index (JSON):** https://liebreichsoftware.com/assets/docs/liebreich-sbom-index-2027.json
+- **B2B2B Agency & ERP Partner Kit (PDF):** https://liebreichsoftware.com/assets/docs/liebreich-b2b2b-agency-api-partner-kit-2027.pdf
+
+© 2027 Liebreich Software
